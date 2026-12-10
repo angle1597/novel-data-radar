@@ -6,8 +6,9 @@ Source: WindXRan/fanqie-radar (MIT License), examples/sample_data snapshot
 (title/author/category/reads/url) are kept; intro and cover are dropped.
 Attribution and license note are written alongside the data.
 
-Not imported: wen1701/FanqieRankTracker archive (no license declared) and
-any novel body-text corpora (rights cannot be granted by uploaders).
+Historical tracker archives are imported separately by import_history.py.
+Novel body-text corpora are never imported (rights cannot be granted by
+uploaders).
 """
 import csv, json, urllib.request
 from pathlib import Path
