@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-11",
+  "total": 402,
+  "by_source": {
+    "fanqie": 360,
+    "wattpad": 42,
+    "royalroad": 0,
+    "scribblehub": 0,
+    "novelupdates": 0
+  },
+  "errors": {
+    "royalroad": "HTTPError: HTTP Error 403: Forbidden",
+    "scribblehub": "HTTPError: HTTP Error 403: Forbidden",
+    "novelupdates": "HTTPError: HTTP Error 403: Forbidden"
+  }
+}
