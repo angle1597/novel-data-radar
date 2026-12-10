@@ -32,7 +32,12 @@
 
 `data/seed/fanqie-radar-2026-09-06/`：导入 WindXRan/fanqie-radar（**MIT License**）2026-09-06 快照，番茄女频/男频 × 阅读榜/新书榜共 **740 条**元数据，简介与封面已丢弃，来源与许可见该目录 `SOURCE.md`，导入脚本 `import_seed.py`。
 
-未导入：wen1701/FanqieRankTracker 历史 archive（仓库未声明许可证，不再分发）；一切小说正文语料包（上传者无权授权他人作品）。
+`data/history/`：历史榜单导入共 **293,095 条**（导入脚本 `import_history.py`，索引与放弃清单见 `data/history/README.md`）：
+
+- `fanqie-rank-tracker/`：wen1701/FanqieRankTracker（MIT，README License 节声明）番茄女频新书榜 2026-04-11..2026-12-10，84,460 条。
+- `fanqie-all-rank-tracker/`：Lisiyan-Cheer/FanqieAllRankTracker（MIT LICENSE 文件）番茄女频阅读/男频新书/男频阅读榜 2026-07-10..2026-11-26，208,635 条。
+
+未导入：无许可证声明的历史归档（如 Royal Road Rising Stars History）、非商用/禁再分发数据集、一切小说正文语料包（上传者无权授权他人作品），清单见 `data/history/README.md`。
 
 ## 数据格式
 
