@@ -1,15 +1,25 @@
 {
   "date": "2026-12-11",
-  "total": 2250,
+  "total": 3741,
   "by_source": {
-    "fanqie": 2203,
-    "wattpad": 42,
+    "fanqie": 360,
+    "wattpad": 2252,
+    "qidian": 660,
+    "jjwxc": 200,
+    "zongheng": 101,
+    "ciweimao": 90,
+    "goodnovel": 78,
     "royalroad": 0,
     "scribblehub": 0,
-    "novelupdates": 5
+    "novelupdates": 0,
+    "qimao": 0,
+    "webnovel": 0
   },
   "errors": {
     "royalroad": "HTTPError: HTTP Error 403: Forbidden",
-    "scribblehub": "HTTPError: HTTP Error 403: Forbidden"
+    "scribblehub": "HTTPError: HTTP Error 403: Forbidden",
+    "novelupdates": "HTTPError: HTTP Error 403: Forbidden",
+    "qimao": "RemoteDisconnected: Remote end closed connection without response",
+    "webnovel": "HTTPError: HTTP Error 403: Forbidden"
   }
 }
