@@ -7,7 +7,7 @@ from pathlib import Path
 UA = "Mozilla/5.0 (compatible; novel-data-radar/1.0; +https://github.com/angle1597/novel-data-radar; metadata only)"
 ROOT = Path(__file__).parent
 FIELDS = ["date","source","board","rank","title","author","category","tags",
-          "followers","views","rating","chapters","url"]
+          "followers","views","rating","chapters","url","words","status"]
 
 def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
@@ -29,19 +29,50 @@ def row(today, source, board, rank, **kw):
     r = {f: "" for f in FIELDS}
     r.update(date=today, source=source, board=board, rank=rank); r.update(kw); return r
 
+FQ_API = "https://fanqienovel.com/api/rank/category/list"
+FQ_CHARSET = "https://raw.githubusercontent.com/ying-ck/fanqienovel-downloader/main/src/charset.json"
+FQ_PUA = 58344  # fanqie web obfuscates common chars into U+E3E8..; public decode table (data only)
+FQ_GENDER = {1: "male", 0: "female"}
+FQ_MOLD = {1: "new", 2: "read"}  # 1=新书榜 2=阅读榜
+
+def fq_decoder():
+    try:
+        table = json.loads(fetch(FQ_CHARSET))[0]
+    except Exception as e:
+        print(f"fanqie: charset unavailable ({e}); titles keep obfuscated chars", file=sys.stderr)
+        table = []
+    def dec(t):
+        out = []
+        for c in t or "":
+            i = ord(c) - FQ_PUA
+            out.append(table[i] if 0 <= i < len(table) and table[i] != "?" else c)
+        return clean("".join(out))
+    return dec
+
+def fq_categories(gender):
+    page = fetch(f"https://fanqienovel.com/rank/{gender}_2_8")
+    cats = dict(re.findall(rf'/rank/{gender}_2_(\d+)"[^>]*>([^<]{{1,12}})<', page))
+    if not cats: raise RuntimeError(f"no categories parsed for gender {gender}")
+    return cats
+
 def fanqie(today):
-    # Public metadata snapshot maintained by wen1701/FanqieRankTracker (female new-book ranks).
-    # Whitelist fields only; any synopsis/cover fields in upstream are dropped.
-    raw = fetch("https://raw.githubusercontent.com/wen1701/FanqieRankTracker/main/api/lastest/all.json")
-    data = json.loads(raw)
-    out = []
-    for cat in data.get("categories", []):
-        cname = clean(str(cat.get("name") or ""))
-        for i, b in enumerate(cat.get("books", []), 1):
-            # whitelist: title/author/reads/url only; intro & cover deliberately dropped
-            out.append(row(today, "fanqie", "female_new:"+cname, i,
-                title=clean(str(b.get("title") or "")), author=clean(str(b.get("author") or "")),
-                category=cname, followers=num(b.get("reads") or ""), url=str(b.get("url") or "")))
+    # Official public rank API (same data the rank pages render). Whitelist only:
+    # title/author/category/read count/word count/status/url. Abstract & cover are dropped.
+    dec = fq_decoder(); out = []
+    for gender, gname in FQ_GENDER.items():
+        cats = fq_categories(gender); time.sleep(1)
+        for cid, cname in cats.items():
+            for mold, mname in FQ_MOLD.items():
+                q = (f"{FQ_API}?app_id=2503&rank_list_type=3&offset=0&limit=30"
+                     f"&category_id={cid}&rank_version=&gender={gender}&rankMold={mold}")
+                books = (json.loads(fetch(q)).get("data") or {}).get("book_list") or []
+                for i, b in enumerate(books, 1):
+                    out.append(row(today, "fanqie", f"{gname}_{mname}:{cname}", b.get("currentPos") or i,
+                        title=dec(b.get("bookName")), author=dec(b.get("author")), category=cname,
+                        followers=num(b.get("read_count") or ""), words=num(b.get("wordNumber") or ""),
+                        status={"0": "完结", "1": "连载"}.get(str(b.get("creationStatus")), ""),
+                        url=f"https://fanqienovel.com/page/{b.get('bookId','')}"))
+                time.sleep(1)
     return out
 
 def royalroad(today):

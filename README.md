@@ -13,7 +13,7 @@
 
 | source | 内容 | 方式 |
 |---|---|---|
-| fanqie | 番茄女频新书榜 18 品类 × Top20（书名/作者/品类/在读） | 公开元数据快照 wen1701/FanqieRankTracker，白名单取字段 |
+| fanqie | 番茄男频+女频 × 新书榜+阅读榜 × 全部品类（约19+18个）× Top30，约2100+行（书名/作者/品类/在读/字数/连载状态） | 番茄网页版公开榜单接口（与榜单页同源），白名单取字段；书名防爬字形用公开对照表 ying-ck/fanqienovel-downloader charset.json 运行时解码 |
 | wattpad | Wattpad Hot 榜（书名/作者/品类/标签/阅读/投票/章节数） | 公开接口，仅请求元数据字段 |
 | royalroad | Royal Road Best Rated / Trending（关注/阅读/章节数） | 公开榜单页 |
 | scribblehub | Scribble Hub Series Ranking（评分/阅读/收藏/章节数） | 公开榜单页 |
@@ -25,8 +25,8 @@
 
 `data/YYYY-MM-DD/`（Asia/Shanghai 日期）下：
 
-- `rankings.csv` / `rankings.jsonl`：字段 `date,source,board,rank,title,author,category,tags,followers,views,rating,chapters,url`
-  - fanqie 的 `followers` 列为在读数；wattpad 的 `followers` 为投票数、`views` 为阅读数。
+- `rankings.csv` / `rankings.jsonl`：字段 `date,source,board,rank,title,author,category,tags,followers,views,rating,chapters,url,words,status`
+  - fanqie 的 `board` 形如 `male_new:历史古代`（male/female × new 新书榜/read 阅读榜）；`followers` 为在读数，`words` 为字数，`status` 为连载/完结；wattpad 的 `followers` 为投票数、`views` 为阅读数。
 - `summary.json`：当日总量、各源行数、错误记录。
 
 ## 运行
