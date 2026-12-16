@@ -1,14 +1,14 @@
 {
   "date": "2026-12-16",
-  "total": 3741,
+  "total": 3674,
   "by_source": {
     "fanqie": 360,
-    "wattpad": 2240,
+    "wattpad": 2234,
     "qidian": 660,
     "jjwxc": 200,
-    "zongheng": 103,
+    "zongheng": 120,
     "ciweimao": 90,
-    "goodnovel": 78,
+    "goodnovel": 0,
     "royalroad": 0,
     "scribblehub": 0,
     "novelupdates": 10,
@@ -16,6 +16,7 @@
     "webnovel": 0
   },
   "errors": {
+    "goodnovel": "HTTPError: HTTP Error 500: Internal Server Error",
     "royalroad": "HTTPError: HTTP Error 403: Forbidden",
     "scribblehub": "HTTPError: HTTP Error 403: Forbidden",
     "qimao": "0 rows parsed",
