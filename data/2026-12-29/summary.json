@@ -1,12 +1,12 @@
 {
   "date": "2026-12-29",
-  "total": 3061,
+  "total": 3727,
   "by_source": {
     "fanqie": 360,
     "wattpad": 2213,
-    "qidian": 0,
+    "qidian": 660,
     "jjwxc": 200,
-    "zongheng": 110,
+    "zongheng": 116,
     "ciweimao": 90,
     "goodnovel": 78,
     "royalroad": 0,
@@ -16,7 +16,6 @@
     "webnovel": 0
   },
   "errors": {
-    "qidian": "RemoteDisconnected: Remote end closed connection without response",
     "royalroad": "HTTPError: HTTP Error 403: Forbidden",
     "scribblehub": "HTTPError: HTTP Error 403: Forbidden",
     "qimao": "0 rows parsed",
